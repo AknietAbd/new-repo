@@ -87,9 +87,16 @@ func main() {
 
 	//print bool that represents whether pal is a palindrome
 
-	//fmt.Println("-------------------------------------------")
-	//fmt.Println("fibonacci ↓")
+	fmt.Println("-------------------------------------------")
+	fmt.Println("fibonacci ↓")
 
-	//nFib := 7
+	nFib := 7
+
+	a, b := 0, 1
+	for i := 2; i <= nFib; i++ {
+		a, b = b, a+b
+	}
+
+	fmt.Println(b)
 	//code that prints nFibs number in fibonacci sequence
 }
