@@ -3,27 +3,19 @@ package main
 import "fmt"
 
 func main() {
-	word := "secret word"
-	fmt.Println(Hash(word))
-	//arr := [5]int{4, 8, 30, 67, 5}
-	//mutateArr(&arr)
-	//fmt.Println("arr", arr, "len", len(arr), "cap", cap(arr))
-
+	nums := []int{1, 2, 5, 7}
+	strs := []string{"hello", "world", "all"}
+	fmt.Println(contains(5, nums))
+	fmt.Println(contains(4, nums))
+	fmt.Println(contains("bye", strs))
+	fmt.Println(contains("hello", strs))
 }
 
-func Hash(s string) uint64 {
-	hash := uint64(0)
-
-	for i := 0; i < len(s); i++ {
-		hash += uint64(s[i])
+func contains[T comparable](n T, list []T) bool {
+	for i := 0; i < len(list); i++ {
+		if list[i] == n {
+			return true
+		}
 	}
-	return hash
+	return false
 }
-
-//func mutateArr(arr *[5]int) {
-//	slice := arr[0:3]
-//	slice[2] = 31
-//	slice = append(slice, 100, 200, 300)
-//	slice[0] = 9
-//	fmt.Println("slice", slice, "len", len(slice), "cap", cap(slice))
-//}
