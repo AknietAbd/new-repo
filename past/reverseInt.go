@@ -1,4 +1,4 @@
-package main
+package past
 
 func reverseInt(n int) int {
 	var res int

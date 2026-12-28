@@ -1,4 +1,4 @@
-package main
+package past
 
 func fibonacci(n int) int {
 	if n <= 1 {

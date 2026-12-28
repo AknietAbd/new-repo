@@ -2,20 +2,44 @@ package main
 
 import "fmt"
 
-func main() {
-	nums := []int{1, 2, 5, 7}
-	strs := []string{"hello", "world", "all"}
-	fmt.Println(contains(5, nums))
-	fmt.Println(contains(4, nums))
-	fmt.Println(contains("bye", strs))
-	fmt.Println(contains("hello", strs))
+type Node struct {
+	Value int
+	Next  *Node
 }
 
-func contains[T comparable](n T, list []T) bool {
-	for i := 0; i < len(list); i++ {
-		if list[i] == n {
-			return true
-		}
+func main() {
+	n1 := Node{
+		Value: 8,
+		Next: &Node{
+			Value: 1,
+			Next: &Node{
+				Value: 4,
+				Next: &Node{
+					Value: 10,
+					Next: &Node{
+						Value: 5,
+					},
+				},
+			},
+		},
 	}
-	return false
+
+	head := ReverseList(&n1)
+
+	for current := head; current != nil; current = current.Next {
+		fmt.Println(current.Value)
+	}
+}
+
+func ReverseList(head *Node) *Node {
+	var prev *Node
+	current := head
+
+	for current != nil {
+		next := current.Next
+		current.Next = prev
+		prev = current
+		current = next
+	}
+	return prev
 }

@@ -1,4 +1,4 @@
-package main
+package past
 
 func updateNumber(n *int) {
 	(*n)++
