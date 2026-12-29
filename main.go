@@ -2,44 +2,68 @@ package main
 
 import "fmt"
 
-type Node struct {
-	Value int
-	Next  *Node
-}
-
 func main() {
-	n1 := Node{
-		Value: 8,
-		Next: &Node{
-			Value: 1,
-			Next: &Node{
-				Value: 4,
-				Next: &Node{
-					Value: 10,
-					Next: &Node{
-						Value: 5,
-					},
+	root := &node{
+		7,
+		&node{
+			9,
+			&node{
+				4,
+				&node{
+					val: 17,
+				},
+				&node{
+					val: 89,
+				},
+			},
+			&node{
+				12,
+				&node{
+					val: 90,
+				},
+				&node{
+					val: 876,
+				},
+			},
+		},
+		&node{
+			10,
+			&node{
+				1000,
+				&node{
+					val: 3,
+				},
+				&node{
+					val: 2,
+				}},
+			&node{
+				-10,
+				&node{
+					val: 1,
+				},
+				&node{
+					val: -1,
 				},
 			},
 		},
 	}
 
-	head := ReverseList(&n1)
+	fmt.Println("====implement binary search===")
+	numbers := []int{1, 2, 3, 4, 5, 10, 23, 45}
+	result := binarySearch(numbers, 10)
+	fmt.Println(result)
 
-	for current := head; current != nil; current = current.Next {
-		fmt.Println(current.Value)
-	}
-}
+	fmt.Println("====implement queue===")
+	q := Queue{}
+	q.Enqueue(10)
+	q.Enqueue(20)
+	q.Enqueue(30)
+	fmt.Println(q.Dequeue())
+	fmt.Println(q.Dequeue())
+	fmt.Println(q.Dequeue())
+	fmt.Println(q.IsEmpty())
 
-func ReverseList(head *Node) *Node {
-	var prev *Node
-	current := head
+	fmt.Println("====implement bfs===")
+	bfs(root)
 
-	for current != nil {
-		next := current.Next
-		current.Next = prev
-		prev = current
-		current = next
-	}
-	return prev
 }
